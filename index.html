@@ -3,108 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quanto sua clínica perde com faltas? | Romeiro Digital</title>
+<title>Veja a agenda funcionando | Romeiro Digital</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f6f5;--surface:#fff;--ink:#12211d;--muted:#52665f;--line:#d5dfdb;--accent:#0b6b55;--accent-ink:#fff;--loss:#b3261e;--gain:#0b6b55;
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0f1530;--mut:#5a6280;--line:#dde2f0;--blue:#1f3fff;--bi:#fff;--ok:#138a5b;--okb:#e2f5ec;--wn:#a86400;--wnb:#fff1d6;--gr:#6b7390;--grb:#eceef6;--bub:#e9ecf8;--me:#d6f7e4;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1816;--surface:#16231f;--ink:#e8f1ee;--muted:#9bb0a9;--line:#2b3d37;--accent:#3fc9a3;--accent-ink:#06231b;--loss:#ff8a80;--gain:#3fc9a3}}
-:root[data-theme="dark"]{--bg:#0e1816;--surface:#16231f;--ink:#e8f1ee;--muted:#9bb0a9;--line:#2b3d37;--accent:#3fc9a3;--accent-ink:#06231b;--loss:#ff8a80;--gain:#3fc9a3}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--card:#141b33;--ink:#e9ecfa;--mut:#9aa3c7;--line:#27304f;--blue:#6f86ff;--bi:#0b1020;--ok:#4ad69b;--okb:#12382b;--wn:#ffc14d;--wnb:#3d2f10;--gr:#9aa3c7;--grb:#1e2644;--bub:#1f2848;--me:#124a33}}
+:root[data-theme="dark"]{--bg:#0b1020;--card:#141b33;--ink:#e9ecfa;--mut:#9aa3c7;--line:#27304f;--blue:#6f86ff;--bi:#0b1020;--ok:#4ad69b;--okb:#12382b;--wn:#ffc14d;--wnb:#3d2f10;--gr:#9aa3c7;--grb:#1e2644;--bub:#1f2848;--me:#124a33}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sora",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
-main{max-width:640px;margin:0 auto;padding:32px 20px 48px}
-h1{font-size:clamp(1.6rem,6vw,2.2rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
-.lead{color:var(--muted);margin:0 0 28px;max-width:52ch}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
-.field{margin-bottom:18px}
-label{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem;margin-bottom:6px}
-label output{color:var(--accent);font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;accent-color:var(--accent)}
-.hint{font-size:.82rem;color:var(--muted);margin-top:4px}
-.result{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
-.big{font-size:clamp(2rem,9vw,3rem);font-weight:700;color:var(--loss);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
-.sub{color:var(--muted);font-size:.92rem;margin:4px 0 18px}
-.gain{background:color-mix(in srgb,var(--gain) 12%,transparent);border-radius:10px;padding:14px 16px;font-size:.95rem}
-.gain strong{color:var(--gain);font-variant-numeric:tabular-nums}
-.seg{display:flex;gap:8px;margin:10px 0 0;flex-wrap:wrap}
-.seg button{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.cta{display:block;text-align:center;margin-top:22px;padding:14px 18px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none}
-.cta:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-ul{padding-left:1.1em;margin:28px 0 0;color:var(--muted)}
-li{margin-bottom:6px}
-footer{margin-top:28px;font-size:.8rem;color:var(--muted)}
+main{max-width:980px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:clamp(1.7rem,5.5vw,2.6rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 8px;font-weight:700;max-width:18ch}
+.lead{color:var(--mut);margin:0 0 22px;max-width:56ch}
+.grid{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:800px){.grid{grid-template-columns:1.25fr .75fr;align-items:start}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.head b{font-size:1.05rem}.head span{color:var(--mut);font-size:.85rem}
+.row{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:11px 10px;border-radius:12px;border:1px solid transparent;cursor:pointer;opacity:0;transform:translateY(10px);transition:background .25s,border-color .25s}
+.row.in{opacity:1;transform:none;transition:opacity .5s,transform .5s,background .25s,border-color .25s}
+.row:hover{background:var(--grb)}.row.sel{border-color:var(--blue);background:var(--grb)}
+.t{font-weight:600;font-variant-numeric:tabular-nums}.n{font-weight:600}.p{display:block;color:var(--mut);font-size:.82rem;font-weight:400}
+.chip{font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--grb);color:var(--gr);transition:background .3s,color .3s;white-space:nowrap}
+.chip.env{background:var(--bub);color:var(--blue)}.chip.ok,.chip.novo{background:var(--okb);color:var(--ok)}.chip.rem{background:var(--wnb);color:var(--wn)}
+.row.livre{background:repeating-linear-gradient(135deg,transparent 0 8px,var(--grb) 8px 16px)}.row.livre .chip{background:var(--blue);color:var(--bi)}
+.pop{animation:pop .5s}@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:none}}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 18px;background:var(--blue);color:var(--bi);cursor:pointer;width:100%;margin-top:14px;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.98)}.btn[disabled]{opacity:.5;cursor:default}
+.ghost{background:transparent;color:var(--mut);border:1px solid var(--line);margin-top:8px;font-weight:600}
+button:focus-visible,.row:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:10px;max-width:340px;margin:0 auto;width:100%}
+.bar{padding:8px 12px;font-weight:700;font-size:.9rem;border-bottom:1px solid var(--line)}.bar small{display:block;color:var(--ok);font-weight:400;font-size:.72rem}
+.chat{min-height:260px;padding:12px 6px;display:flex;flex-direction:column;gap:8px}
+.b{max-width:86%;padding:9px 12px;border-radius:14px;font-size:.86rem;background:var(--bub);animation:pop .4s}.b.me{align-self:flex-end;background:var(--me)}
+.empty{color:var(--mut);font-size:.85rem;text-align:center;margin:auto 0}
+.qr{display:flex;gap:8px;padding:6px}.qr button{flex:1;font:inherit;font-size:.8rem;font-weight:600;padding:9px;border-radius:999px;border:1px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer}
+.sum{margin-top:14px;padding:14px;border-radius:12px;background:var(--okb);display:none}.sum.on{display:block;animation:pop .5s}
+.sum b{font-size:1.5rem;color:var(--ok);font-variant-numeric:tabular-nums}
+.cta{display:block;text-align:center;margin-top:12px;padding:13px;border-radius:12px;background:var(--blue);color:var(--bi);font-weight:700;text-decoration:none}
+.note{color:var(--mut);font-size:.78rem;margin-top:18px}
+.calc{margin-bottom:18px}.f{margin-bottom:14px}.f label{display:flex;justify-content:space-between;font-weight:600;font-size:.9rem;margin-bottom:4px}.f output{color:var(--blue);font-variant-numeric:tabular-nums}.f input{width:100%;accent-color:var(--blue)}
+.big{font-size:clamp(1.8rem,8vw,2.6rem);font-weight:700;color:var(--wn);letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}.sub{color:var(--mut);font-size:.88rem;margin-top:4px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.row{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <main>
-  <h1>Quanto sua clínica perde com faltas?</h1>
-  <p class="lead">Preencha com os números da sua agenda. Em 30 segundos você vê o valor que deixa de entrar todo mês.</p>
-
-  <div class="panel">
-    <div class="field">
-      <label for="n">Consultas marcadas por mês <output id="nO"></output></label>
-      <input id="n" type="range" min="10" max="600" step="5" value="120">
-    </div>
-    <div class="field">
-      <label for="v">Valor médio da consulta <output id="vO"></output></label>
-      <input id="v" type="range" min="50" max="600" step="10" value="150">
-    </div>
-    <div class="field">
-      <label for="f">Pacientes que faltam <output id="fO"></output></label>
-      <input id="f" type="range" min="2" max="40" step="1" value="15">
-      <div class="hint">Se não souber, conte as faltas do último mês e divida pelas consultas marcadas.</div>
-    </div>
-
-    <div class="result" aria-live="polite">
-      <div class="big" id="loss"></div>
-      <div class="sub" id="lossSub"></div>
-      <div class="gain">Se você recuperar <strong id="recP"></strong> dessas faltas com confirmação automática, entram <strong id="gainM"></strong> por mês (<strong id="gainY"></strong> por ano).
-        <div class="seg" role="group" aria-label="Quanto das faltas você recupera">
-          <button type="button" data-r="10" aria-pressed="false">10%</button>
-          <button type="button" data-r="25" aria-pressed="true">25%</button>
-          <button type="button" data-r="50" aria-pressed="false">50%</button>
-        </div>
+  <h1>Veja sua agenda se confirmando sozinha</h1>
+  <p class="lead">Demonstração com pacientes fictícios. Toque em um horário para ler a conversa e use os botões para ver cada passo.</p>
+  <section class="card calc" aria-label="Calculadora de faltas">
+    <div class="head"><b>Quanto sua clínica perde com faltas?</b><span>Use os números da sua agenda</span></div>
+    <div class="f"><label for="n">Consultas marcadas por mês <output id="nO"></output></label><input id="n" type="range" min="10" max="600" step="5" value="120"></div>
+    <div class="f"><label for="v">Valor médio da consulta <output id="vO"></output></label><input id="v" type="range" min="50" max="600" step="10" value="150"></div>
+    <div class="f"><label for="f">Pacientes que faltam <output id="fO"></output></label><input id="f" type="range" min="2" max="40" step="1" value="15"></div>
+    <div class="big" id="loss" aria-live="polite"></div><div class="sub" id="lossSub"></div>
+  </section>
+  <div class="grid">
+    <section class="card" aria-label="Agenda de amanhã">
+      <div class="head"><b>Clínica Exemplo</b><span>Amanhã, quinta-feira</span></div>
+      <div id="rows"></div>
+      <button class="btn" id="go" type="button">Enviar lembretes de amanhã</button>
+      <button class="btn ghost" id="reset" type="button">Recomeçar</button>
+      <div class="sum" id="sum" aria-live="polite">
+        <div><b id="val">R$ 0</b> recuperados neste exemplo</div>
+        <div id="txt" style="color:var(--mut);font-size:.88rem;margin-top:4px"></div>
+        <a class="cta" id="cta" href="https://wa.me/5522992169395" target="_blank" rel="noopener">Quero isso na minha clínica</a>
       </div>
-    </div>
-
-    <a class="cta" id="cta" href="https://wa.me/5522992169395" target="_blank" rel="noopener">Quero testar 30 dias na minha clínica</a>
+    </section>
+    <aside class="phone" aria-label="Conversa do paciente no WhatsApp">
+      <div class="bar">Clínica Exemplo<small>conta comercial</small></div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="qr" id="qr"></div>
+    </aside>
   </div>
-
-  <ul>
-    <li>Seus pacientes recebem lembrete no WhatsApp e confirmam com um toque.</li>
-    <li>Você vê quem confirmou e quais horários ficaram livres a tempo de preencher.</li>
-    <li>Sem prontuário nem sistema complicado: só a agenda e a confirmação.</li>
-  </ul>
-  <footer>Estimativa a partir dos números que você informou. A recuperação real varia por clínica e é medida no piloto. Romeiro Digital, Macaé.</footer>
+  <p class="note">Dados fictícios, valores só para ilustrar. Quanto uma clínica realmente recupera varia e é medido no piloto, com a agenda dela.</p>
 </main>
 <script>
 (function(){
-  var brl=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
-  var $=function(id){return document.getElementById(id)};
-  var rec=25;
-  function calc(){
-    var n=+$("n").value,v=+$("v").value,f=+$("f").value;
-    var faltas=Math.round(n*f/100), loss=faltas*v, gain=loss*rec/100;
-    $("nO").textContent=n; $("vO").textContent=brl.format(v); $("fO").textContent=f+"%";
-    $("loss").textContent=brl.format(loss)+" por mês";
-    $("lossSub").textContent=faltas+" consultas perdidas por mês, ou "+brl.format(loss*12)+" por ano.";
-    $("recP").textContent=rec+"%"; $("gainM").textContent=brl.format(gain); $("gainY").textContent=brl.format(gain*12);
-    var msg="Olá! Calculei que minha clínica perde cerca de "+brl.format(loss)+" por mês com faltas ("+n+" consultas, "+f+"% de faltas, consulta de "+brl.format(v)+"). Quero testar o piloto de 30 dias.";
-    $("cta").href="https://wa.me/5522992169395?text="+encodeURIComponent(msg);
-  }
-  ["n","v","f"].forEach(function(id){$(id).addEventListener("input",calc)});
-  document.querySelectorAll(".seg button").forEach(function(b){
-    b.addEventListener("click",function(){
-      rec=+b.dataset.r;
-      document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
-      calc();
-    });
+var $=function(i){return document.getElementById(i)};
+var base=[["08:00","Marina Costa","Limpeza"],["09:00","Paulo Henrique","Avaliação"],["10:00","Ana Beatriz","Retorno"],["11:00","Carlos Eduardo","Canal"],["14:00","Juliana Prado","Aparelho"],["15:00","Rafael Nunes","Avaliação"]];
+var plan=["ok","ok","rem","sem","ok","ok"];
+var lbl={ag:"Agendado",env:"Lembrete enviado",ok:"Confirmou",rem:"Pediu remarcar",sem:"Sem resposta",livre:"Horário livre",novo:"Preenchido"};
+var rows,sel,stage,V=150,timers=[],BRL=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+function later(f,ms){timers.push(setTimeout(f,ms))}
+function init(){
+  timers.forEach(clearTimeout);timers=[];
+  rows=base.map(function(r){return{t:r[0],n:r[1],p:r[2],s:"ag",w:""}});sel=0;stage=0;
+  $("go").textContent="Enviar lembretes de amanhã";$("go").disabled=false;$("sum").classList.remove("on");$("val").textContent="R$ 0";
+  draw(true);chat();
+}
+function draw(first){
+  var h="";rows.forEach(function(r,i){h+='<div class="row'+(i===sel?" sel":"")+(r.s==="livre"?" livre":"")+(first?"":" in")+'" role="button" tabindex="0" data-i="'+i+'"><span class="t">'+r.t+'</span><span class="n">'+(r.s==="livre"?"Horário disponível":(r.s==="novo"?"Beatriz Lima":r.n))+'<span class="p">'+(r.s==="livre"?"Aviso à lista de espera pronto":(r.s==="novo"?"Veio da lista de espera":r.p))+'</span></span><span class="chip '+r.s+'" id="c'+i+'">'+lbl[r.s]+'</span></div>'});
+  $("rows").innerHTML=h;
+  [].forEach.call(document.querySelectorAll(".row"),function(el,k){
+    if(first)later(function(){el.classList.add("in")},120*k);
+    var pick=function(){sel=+el.dataset.i;draw();chat()};
+    el.addEventListener("click",pick);el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
   });
-  calc();
+}
+function set(i,s){rows[i].s=s;var c=$("c"+i);if(c){c.className="chip "+s+" pop";c.textContent=lbl[s]}var r=document.querySelectorAll(".row")[i];if(r)r.classList.toggle("livre",s==="livre");if(i===sel)chat()}
+function chat(){
+  var r=rows[sel],f=r.n.split(" ")[0],h="";
+  if(r.s==="ag"){h='<div class="empty">Nenhum lembrete enviado ainda.</div>'}
+  else if(r.s==="livre"||r.s==="novo"){
+    if(r.w||r.s==="novo")h+='<div class="b">Olá, Beatriz! Abriu um horário amanhã às '+r.t+'. Quer aproveitar?</div>';
+    else h='<div class="empty">Horário livre. Avise a lista de espera.</div>';
+    if(r.s==="novo")h+='<div class="b me">Quero sim!</div><div class="b">Marcado! Te esperamos às '+r.t+'.</div>';
+  }else{
+    h+='<div class="b">Olá, '+f+'! Lembrete: sua consulta de '+r.p.toLowerCase()+' é amanhã às '+r.t+' na Clínica Exemplo. Você confirma?</div>';
+    if(r.s==="ok")h+='<div class="b me">Confirmo</div><div class="b">Perfeito, até amanhã!</div>';
+    if(r.s==="rem")h+='<div class="b me">Preciso remarcar</div><div class="b">Sem problema! Já liberamos o horário e enviaremos novas opções.</div>';
+  }
+  $("chat").innerHTML=h;
+  $("qr").innerHTML=r.s==="env"?'<button type="button" data-a="ok">Confirmo</button><button type="button" data-a="rem">Preciso remarcar</button>':"";
+  [].forEach.call($("qr").querySelectorAll("button"),function(b){b.addEventListener("click",function(){set(sel,b.dataset.a);finish()})});
+}
+function finish(){
+  if(rows.some(function(r){return r.s==="env"}))return;
+  if(stage!==0)return;
+  var fi=rows.findIndex(function(r){return r.s==="rem"});
+  if(fi>=0){later(function(){set(fi,"livre");stage=1;$("go").textContent="Avisar a lista de espera";$("go").disabled=false},900)}
+  else{stage=2;summary()}
+}
+function summary(){
+  var ok=rows.filter(function(r){return r.s==="ok"}).length,nv=rows.filter(function(r){return r.s==="novo"}).length;
+  var tot=nv*V,box=$("sum");box.classList.add("on");$("go").disabled=true;
+  $("txt").textContent=rows.length+" lembretes enviados, "+ok+" confirmações"+(nv?", 1 horário preenchido pela lista de espera":"")+". Valor da consulta: "+BRL.format(V)+".";
+  var t0=performance.now();(function step(t){var k=Math.min(1,(t-t0)/900);$("val").textContent=BRL.format(tot*k);if(k<1)requestAnimationFrame(step)})(t0);
+  $("cta").href="https://wa.me/5522992169395?text="+encodeURIComponent("Olá! Vi a demonstração da agenda com confirmação por WhatsApp e quero ver como funcionaria na minha clínica.");
+  box.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
+}
+$("go").addEventListener("click",function(){
+  $("go").disabled=true;
+  if(stage===0){
+    rows.forEach(function(r,i){later(function(){set(i,"env")},i*260)});
+    rows.forEach(function(r,i){later(function(){if(rows[i].s==="env"){set(i,plan[i]==="sem"?"sem":plan[i]);}if(i===rows.length-1)finish()},1900+i*650)});
+  }else if(stage===1){
+    var fi=rows.findIndex(function(r){return r.s==="livre"});rows[fi].w="av";sel=fi;draw();chat();
+    later(function(){set(fi,"novo");draw();stage=2;later(summary,700)},1300);
+  }
+});
+$("reset").addEventListener("click",init);
+function calc(){var n=+$("n").value,v=+$("v").value,f=+$("f").value;V=v;var fa=Math.round(n*f/100),loss=fa*v;$("nO").textContent=n;$("vO").textContent=BRL.format(v);$("fO").textContent=f+"%";$("loss").textContent=BRL.format(loss)+" por mês";$("lossSub").textContent=fa+" consultas perdidas por mês, ou "+BRL.format(loss*12)+" por ano. Veja abaixo como recuperar parte disso."}
+["n","v","f"].forEach(function(id){$(id).addEventListener("input",calc)});
+calc();
+init();
 })();
 </script>
 </body>
